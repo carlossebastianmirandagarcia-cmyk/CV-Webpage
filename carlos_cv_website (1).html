@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Miranda - CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            color: #000;
+            line-height: 1.7;
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            background: #fff;
+            padding: 10px;
+            border: 2px solid #000;
+            border-radius: 5px;
+        }
+
+        .lang-btn {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: #000;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        .header {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 50px;
+            padding: 60px 40px;
+            border-bottom: 3px solid #000;
+            align-items: center;
+        }
+
+        .photo-container {
+            width: 250px;
+            height: 250px;
+            border: 3px solid #000;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            font-size: 0.95em;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item::before {
+            content: '▪';
+            font-size: 1.5em;
+        }
+
+        .main-content {
+            padding: 60px 40px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #000;
+            font-weight: 700;
+        }
+
+        .education-grid, .experience-grid {
+            display: grid;
+            gap: 35px;
+        }
+
+        .edu-item, .exp-item {
+            padding-left: 30px;
+            border-left: 3px solid #000;
+            position: relative;
+        }
+
+        .edu-item::before, .exp-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            background: #000;
+            border-radius: 50%;
+        }
+
+        .date {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .institution {
+            font-size: 1.05em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .description {
+            color: #444;
+            line-height: 1.8;
+        }
+
+        .description ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .description li {
+            margin-bottom: 8px;
+        }
+
+        .skills-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .skill-category h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #000;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .languages {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .lang-badge {
+            border: 2px solid #000;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .lang-badge:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .content-lang {
+            display: none;
+        }
+
+        .content-lang.active {
+            display: block;
+        }
+
+        @media (max-width: 968px) {
+            .header {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .photo-container {
+                margin: 0 auto;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .skills-section {
+                grid-template-columns: 1fr;
+            }
+
+            .language-switcher {
+                position: static;
+                margin: 20px;
+                justify-content: center;
+            }
+        }
+
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 30px 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-switcher">
+        <button class="lang-btn active" onclick="switchLanguage('es')">Español</button>
+        <button class="lang-btn" onclick="switchLanguage('en')">English</button>
+        <button class="lang-btn" onclick="switchLanguage('de')">Deutsch</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="photo-container">
+                <img src="https://i.ibb.co/dpWH6gK/image.png" alt="Carlos Miranda">
+            </div>
+            <div class="header-text">
+                <h1>Carlos Miranda</h1>
+                <p class="tagline">Estudiante Mexicano-Alemán • Ciencias Económicas</p>
+                <div class="contact-info">
+                    <div class="contact-item">Guadalajara, México</div>
+                    <div class="contact-item">+52 33 2616 6013</div>
+                    <div class="contact-item" style="grid-column: 1 / -1;">carlossebastianmirandagarcia@gmail.com</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spanish Content -->
+        <div class="main-content content-lang active" id="lang-es">
+            <div class="section">
+                <h2>Formación Académica</h2>
+                <div class="education-grid">
+                    <div class="edu-item">
+                        <div class="date">desde 10/2023</div>
+                        <h3>Ciencias Económicas</h3>
+                        <div class="institution">Universidad de Oldenburg, Alemania</div>
+                        <div class="description">
+                            <ul>
+                                <li>Estudios en Teoría de Negocios y Economía con enfoque especializado en Informática</li>
+                                <li>Desarrollo de mentalidad analítica aplicada a finanzas, contabilidad y administración de empresas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">08/2025 - 01/2026</div>
+                        <h3>Ingeniería de Negocios</h3>
+                        <div class="institution">Universidad de Guadalajara, México</div>
+                        <div class="description">
+                            <ul>
+                                <li>Semestre de intercambio centrado en aplicación práctica de estrategias de negocio</li>
+                                <li>Análisis del mercado regional mexicano</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">10/2021 - 10/2023</div>
+                        <h3>Diplomado en Mecatrónica</h3>
+                        <div class="institution">Technische Universität Dresden, Alemania</div>
+                        <div class="description">
+                            <ul>
+                                <li>Formación técnica avanzada con base en ciencias naturales</li>
+                                <li>Desarrollo de proyectos de programación: diseño y programación de un robot y un videojuego</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">10/2019 - 10/2021</div>
+                        <h3>Diplomado en Informática</h3>
+                        <div class="institution">Technische Universität Dresden, Alemania</div>
+                        <div class="description">
+                            <ul>
+                                <li>Desarrollo de disciplina y pensamiento lógico-matemático</li>
+                                <li>Capacidad de concentración para resolución de desafíos técnicos complejos</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">08/2015 - 07/2018</div>
+                        <h3>Enseñanza Superior</h3>
+                        <div class="institution">BSZ für Gesundheit und Sozialwesen, Dresden</div>
+                        <div class="description">
+                            <ul>
+                                <li>Especialización en Psicología y procesos de desarrollo humano</li>
+                                <li>Base sólida en habilidades interpersonales</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Competencias</h2>
+                <div class="skills-section">
+                    <div class="skill-category">
+                        <h3>Técnicas</h3>
+                        <ul class="skill-list">
+                            <li>Programación (Robot, Videojuegos)</li>
+                            <li>Análisis de Datos</li>
+                            <li>Informática Aplicada</li>
+                            <li>Mecatrónica</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Empresariales</h3>
+                        <ul class="skill-list">
+                            <li>Finanzas</li>
+                            <li>Contabilidad</li>
+                            <li>Administración</li>
+                            <li>Estrategia de Negocios</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Personales</h3>
+                        <ul class="skill-list">
+                            <li>Disciplinado</li>
+                            <li>Analítico</li>
+                            <li>Automotivado</li>
+                            <li>Proactivo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Idiomas</h2>
+                <div class="languages">
+                    <div class="lang-badge">Español • Nativo</div>
+                    <div class="lang-badge">Alemán • Fluido</div>
+                    <div class="lang-badge">Inglés • Fluido</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- English Content -->
+        <div class="main-content content-lang" id="lang-en">
+            <div class="section">
+                <h2>Education</h2>
+                <div class="education-grid">
+                    <div class="edu-item">
+                        <div class="date">since 10/2023</div>
+                        <h3>Economics</h3>
+                        <div class="institution">University of Oldenburg, Germany</div>
+                        <div class="description">
+                            <ul>
+                                <li>Studies in Business Theory and Economics with specialized focus on Computer Science</li>
+                                <li>Development of analytical mindset applied to finance, accounting, and business administration</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">08/2025 - 01/2026</div>
+                        <h3>Business Engineering</h3>
+                        <div class="institution">University of Guadalajara, Mexico</div>
+                        <div class="description">
+                            <ul>
+                                <li>Exchange semester focused on practical application of business strategies</li>
+                                <li>Regional Mexican market analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">10/2021 - 10/2023</div>
+                        <h3>Diploma in Mechatronics</h3>
+                        <div class="institution">Technical University Dresden, Germany</div>
+                        <div class="description">
+                            <ul>
+                                <li>Advanced technical training based on natural sciences</li>
+                                <li>Programming projects: design and programming of a robot and a video game</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">10/2019 - 10/2021</div>
+                        <h3>Diploma in Computer Science</h3>
+                        <div class="institution">Technical University Dresden, Germany</div>
+                        <div class="description">
+                            <ul>
+                                <li>Development of discipline and logical-mathematical thinking</li>
+                                <li>Concentration skills for solving complex technical challenges</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">08/2015 - 07/2018</div>
+                        <h3>Higher Education</h3>
+                        <div class="institution">BSZ für Gesundheit und Sozialwesen, Dresden</div>
+                        <div class="description">
+                            <ul>
+                                <li>Specialization in Psychology and human development processes</li>
+                                <li>Strong foundation in interpersonal skills</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Skills</h2>
+                <div class="skills-section">
+                    <div class="skill-category">
+                        <h3>Technical</h3>
+                        <ul class="skill-list">
+                            <li>Programming (Robots, Games)</li>
+                            <li>Data Analysis</li>
+                            <li>Applied Computer Science</li>
+                            <li>Mechatronics</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Business</h3>
+                        <ul class="skill-list">
+                            <li>Finance</li>
+                            <li>Accounting</li>
+                            <li>Management</li>
+                            <li>Business Strategy</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Personal</h3>
+                        <ul class="skill-list">
+                            <li>Disciplined</li>
+                            <li>Analytical</li>
+                            <li>Self-motivated</li>
+                            <li>Proactive</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Languages</h2>
+                <div class="languages">
+                    <div class="lang-badge">Spanish • Native</div>
+                    <div class="lang-badge">German • Fluent</div>
+                    <div class="lang-badge">English • Fluent</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- German Content -->
+        <div class="main-content content-lang" id="lang-de">
+            <div class="section">
+                <h2>Ausbildung</h2>
+                <div class="education-grid">
+                    <div class="edu-item">
+                        <div class="date">seit 10/2023</div>
+                        <h3>Wirtschaftswissenschaften</h3>
+                        <div class="institution">Universität Oldenburg, Deutschland</div>
+                        <div class="description">
+                            <ul>
+                                <li>Studium der Betriebswirtschaftslehre und Volkswirtschaft mit Schwerpunkt Informatik</li>
+                                <li>Entwicklung analytischer Denkweise in Finanzen, Buchhaltung und Unternehmensführung</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">08/2025 - 01/2026</div>
+                        <h3>Wirtschaftsingenieurwesen</h3>
+                        <div class="institution">Universität Guadalajara, Mexiko</div>
+                        <div class="description">
+                            <ul>
+                                <li>Austauschsemester mit Fokus auf praktische Anwendung von Geschäftsstrategien</li>
+                                <li>Analyse des regionalen mexikanischen Marktes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">10/2021 - 10/2023</div>
+                        <h3>Diplom Mechatronik</h3>
+                        <div class="institution">Technische Universität Dresden, Deutschland</div>
+                        <div class="description">
+                            <ul>
+                                <li>Fortgeschrittene technische Ausbildung auf Basis der Naturwissenschaften</li>
+                                <li>Programmierprojekte: Entwicklung und Programmierung eines Roboters und eines Videospiels</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">10/2019 - 10/2021</div>
+                        <h3>Diplom Informatik</h3>
+                        <div class="institution">Technische Universität Dresden, Deutschland</div>
+                        <div class="description">
+                            <ul>
+                                <li>Entwicklung von Disziplin und logisch-mathematischem Denken</li>
+                                <li>Konzentrationsfähigkeit zur Lösung komplexer technischer Herausforderungen</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="date">08/2015 - 07/2018</div>
+                        <h3>Abitur</h3>
+                        <div class="institution">BSZ für Gesundheit und Sozialwesen, Dresden</div>
+                        <div class="description">
+                            <ul>
+                                <li>Spezialisierung auf Psychologie und menschliche Entwicklungsprozesse</li>
+                                <li>Solide Grundlage in zwischenmenschlichen Fähigkeiten</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Kompetenzen</h2>
+                <div class="skills-section">
+                    <div class="skill-category">
+                        <h3>Technisch</h3>
+                        <ul class="skill-list">
+                            <li>Programmierung (Roboter, Spiele)</li>
+                            <li>Datenanalyse</li>
+                            <li>Angewandte Informatik</li>
+                            <li>Mechatronik</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Wirtschaftlich</h3>
+                        <ul class="skill-list">
+                            <li>Finanzen</li>
+                            <li>Buchhaltung</li>
+                            <li>Management</li>
+                            <li>Geschäftsstrategie</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Persönlich</h3>
+                        <ul class="skill-list">
+                            <li>Diszipliniert</li>
+                            <li>Analytisch</li>
+                            <li>Selbstmotiviert</li>
+                            <li>Proaktiv</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Sprachen</h2>
+                <div class="languages">
+                    <div class="lang-badge">Spanisch • Muttersprache</div>
+                    <div class="lang-badge">Deutsch • Fließend</div>
+                    <div class="lang-badge">Englisch • Fließend</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Carlos Sebastian Miranda Garcia</strong></p>
+            <p>Geboren: 17.02.1998 in Tijuana, Mexiko</p>
+            <p>Calle Manuel M. Dieguez 825, Guadalajara 44600, México</p>
+        </footer>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            const allLangs = document.querySelectorAll('.content-lang');
+            const allBtns = document.querySelectorAll('.lang-btn');
+            
+            allLangs.forEach(el => el.classList.remove('active'));
+            allBtns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('lang-' + lang).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
